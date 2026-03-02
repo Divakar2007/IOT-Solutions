@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-cyan: #00f0ff;
+  --color-neon-blue: #0047ff;
+  --color-dark-slate: #0f172a;
+  --color-deep-black: #050505;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+}
+
+:root {
+  --background: #050505; /* Deep black default */
+  --foreground: #f8fafc; /* Slate 50 */
+}
+
+/* Enforcing dark mode by default globally */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom utility for glassmorphism */
+@utility glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom text and box shadow glows */
+@utility text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+@utility text-glow-blue {
+  text-shadow: 0 0 10px rgba(0, 71, 255, 0.7), 0 0 20px rgba(0, 71, 255, 0.5);
+}
+
+@utility shadow-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), 0 0 30px rgba(0, 240, 255, 0.2);
+}
+
+@utility shadow-glow-blue {
+  box-shadow: 0 0 15px rgba(0, 71, 255, 0.4), 0 0 30px rgba(0, 71, 255, 0.2);
+}
